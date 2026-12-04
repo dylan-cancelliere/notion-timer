@@ -103,7 +103,6 @@ export const Timer = () => {
         </Button>
         <Button
           variant="outline"
-          color="red"
           onClick={() => {
             setTimerIsRunning(false);
             setPrevTime(0);

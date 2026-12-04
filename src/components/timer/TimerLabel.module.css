@@ -4,14 +4,12 @@
   border: none;
   border-radius: var(--mantine-radius-sm);
   flex-shrink: 1;
+  background-color: var(--mantine-color-body);
   &:focus {
     outline: none;
     background-color: #00000010;
   }
   &:hover {
-    /* background-color: purple; */
     background-color: #00000020;
-  }
-  &::placeholder {
   }
 }

@@ -12,12 +12,14 @@
     "mr:check": "pnpm exec eslint"
   },
   "dependencies": {
+    "@mantine/colors-generator": "^8.3.13",
     "@mantine/core": "^8.3.3",
     "@mantine/dates": "^8.3.3",
     "@mantine/hooks": "^8.3.3",
     "@mantine/modals": "^8.3.3",
     "@mantine/notifications": "^8.3.3",
     "@tabler/icons-react": "^3.35.0",
+    "chroma-js": "^3.2.0",
     "clsx": "^2.1.1",
     "dayjs": "^1.11.18",
     "mantine-react-table": "2.0.0-beta.9",

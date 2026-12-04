@@ -1,5 +1,6 @@
 import { createContext, useContext } from "react";
 import type { Session, User, UserProject } from "@server/src/models";
+import { type MantineThemeOverride } from "@mantine/core";
 
 export type UserContextType = {
   user: User;
@@ -19,3 +20,8 @@ export const useLoginContext = () => {
   if (!data) throw new Error("Login context not found");
   return { ...data };
 };
+
+export const ThemeContext = createContext<{
+  theme: MantineThemeOverride;
+  setTheme: (theme: MantineThemeOverride) => void;
+}>({ theme: {}, setTheme: () => {} });

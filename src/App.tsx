@@ -1,18 +1,28 @@
 import { useContext, useEffect, useState } from "react";
-import { TextInput, Modal, Stack, Text, Button } from "@mantine/core";
+import {
+  TextInput,
+  Modal,
+  Stack,
+  Text,
+  Button,
+  type MantineThemeOverride,
+  MantineProvider,
+} from "@mantine/core";
 import { IconLogin } from "@tabler/icons-react";
 import { UserContextProvider } from "@src/context/UserContextProvider";
 
 import { notify } from "@src/utils";
-import { UserContext } from "@src/context/context";
+import { ThemeContext, UserContext } from "@src/context/context";
 import { Timer } from "@src/components/timer/Timer";
 import { ModalsProvider } from "@mantine/modals";
+import { Notifications } from "@mantine/notifications";
 
 const LOCAL_STORAGE_KEY = "notion-timer-user-id";
 
 const AuthWrapper = () => {
   const searchParams = new URLSearchParams(location.search);
   const [userId, setUserId] = useState(searchParams.get("userId"));
+  const [theme, setTheme] = useState<MantineThemeOverride>({});
 
   useEffect(() => {
     if (!userId) {
@@ -27,14 +37,22 @@ const AuthWrapper = () => {
   }, [userId]);
 
   return (
-    <UserContextProvider
-      userId={userId}
-      sessionSearchParam={searchParams.get("sessionId")}
+    <MantineProvider
+      theme={{ autoContrast: false, ...theme }}
+      defaultColorScheme="auto"
     >
-      <ModalsProvider modalProps={{ centered: true, xOffset: 0 }}>
-        <App setUserId={setUserId} />
-      </ModalsProvider>
-    </UserContextProvider>
+      <UserContextProvider
+        userId={userId}
+        sessionSearchParam={searchParams.get("sessionId")}
+      >
+        <ThemeContext value={{ theme, setTheme }}>
+          <Notifications position="top-right" />
+          <ModalsProvider modalProps={{ centered: true, xOffset: 0 }}>
+            <App setUserId={setUserId} />
+          </ModalsProvider>
+        </ThemeContext>
+      </UserContextProvider>
+    </MantineProvider>
   );
 };
 
